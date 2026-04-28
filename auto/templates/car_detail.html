@@ -1,0 +1,397 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{car.brand.name}} {{car.model}}</title>
+    <link rel="stylesheet" href="{% static 'auto/styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+</head>
+<body style="background-color: white">
+    {% include "header.html" %}
+    {% csrf_token %}
+    <div class="main">
+        <div class="car-detailed-top">
+            <div style="width: 60%">
+                <div class="images-container">
+                    <div class="image-scroll">
+                        <img src="{{car.image}}" alt="">
+                        {% for image in images %}
+                            <img src="{{image.image}}" class="scroll-image" alt="">
+                        {% endfor %}
+                    </div>
+                    <button class="scroll left" disabled><i class="fa-solid fa-angle-left"></i></button>
+                    <button class="scroll right"><i class="fa-solid fa-angle-right"></i></button>
+                </div>
+                <div>
+                    <h2>{{car.brand.name}} {{car.model}} {{car.year}}</h2>
+                    {% if car.modification or car.generation or car.equipment %}
+                        <h4>
+                            {% for option in car.getGeneration %}
+                                {{option}} &bull;
+                            {% endfor %}
+                        </h4>
+                    {% endif %}
+                </div>
+                
+                <div class="car-price">
+                    <p style="font-weight: bold;color: #27a627; font-size: 22px">{{ car.price }} $</p>
+                    <p>{{car.getGrivna}} грн</p>
+                </div>
+                <div style="display: flex; gap: 12px; font-size: 18px">
+                    <p><i class="fa-solid fa-gauge-high"></i>
+                        {% if car.mileage == 0 %}
+                            Новый
+                        {% else %}
+                            {{car.mileage}} тыс. км
+                        {% endif %}
+                    </p>
+                    <p>
+                        {% if car.transmission.name == "Автомат" %}
+                            <i class="fa-solid fa-a"></i>
+
+                        {% elif car.transmission.name == "Вариатор" %}
+                            <i class="fa-solid fa-b"></i>
+
+                        {% elif car.transmission.name == "Редуктор" %}
+                            <i class="fa-solid fa-p"></i>
+                        {% else %}
+                            <i class="fa-solid fa-m"></i>
+                        {% endif %}
+                        {{car.transmission.name}}
+                    </p>
+                    <p>
+                        {% if car.fuel.name == "Бензин" %}
+                            <i class="fa-solid fa-gas-pump"></i>
+                            {{car.fuel.name}}
+                            {% if car.engine_volume != 0 %}
+                                {{car.engine_volume}} л
+                            {% endif %}
+                        {% elif car.fuel.name == "Электрический" %}
+                            <i class="fa-solid fa-battery-full"></i>
+                            {{car.fuel.name}} {{car.engine_volume}} кВт-ч
+                        {% else %}
+                            <i class="fa-solid fa-gas-pump"></i> {{car.fuel.name}}
+                            {% if car.engine_volume != 0 %}
+                                {{car.engine_volume}} л
+                            {% endif %}
+                        {% endif %}
+                    </p>
+
+                </div>
+                <p style="font-size: 20px">{{car.region}},{{car.area}},{{car.postIndex}}</p>
+                {% if car.description %}
+                    <div class="mt-10">
+                        <h3>Описание от продавца</h3>
+                        <div class="car-description" style="white-space: pre-wrap;">{{car.description}}</div>
+                        <button class="extra-description-button mt-10">Показать ещё</button>
+                    </div>
+                {% endif %}
+                <div class="mt-10">
+                    <h3>Характеристики</h3>
+                    <div style="display: flex; justify-content: space-between;">
+                        <div class="description-column">
+                            {% if car.modification or car.generation or car.equipment %}
+                                <p class="description-info">Поколение, модификация, комплектация</p>
+                                <p>{{car.getGenerationInfo}}</p>
+                            {% endif %}
+                            <p class="description-info">Двигатель</p>
+                            <p>{{car.getEngine}}</p>
+                            <p class="description-info">Коробка передач</p>
+                            <p>{{car.transmission.name}}</p>
+                            {% if car.drive %}
+                                <p class="description-info">Привод</p>
+                                <p>{{car.drive}}</p>
+                            {% endif %}
+                        </div>
+                        <div class="description-column">
+                            {% if car.technicalCondition %}
+                                <p class="description-info">Техническое состояние</p>
+                                <p>
+                                    {% for option in car.getTechnical %}
+                                        {{option}} &bull;
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                            {% if car.condition %}
+                                <p class="description-info">Состояние</p>
+                                <p>
+                                    {% for option in car.getCondition %}
+                                        {{option}} &bull;
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                            {% if car.security %}
+                                <p class="description-info">Безопасность</p>
+                                <p>
+                                    {% for option in car.getSecurity %}
+                                        {{option}} &bull;
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                            {% if car.color %}
+                                <p class="description-info">Цвет</p>
+                                <p>{{car.color}}</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="car-extra-info">
+                        <div class="description-column">
+                            {% if car.interiorColor %}
+                                <p class="description-info">Цвет салона</p>
+                                <p>{{car.interiorColor}}</p>
+                            {% endif %}
+                            {% if car.lights %}
+                                <p class="description-info">Фары</p>
+                                <p>{{car.lights}}</p>
+                            {% endif %}
+                            {% if car.extraWheel %}
+                                <p class="description-info">Запасное колесо</p>
+                                <p>{{car.extraWheel}}</p>
+                            {% endif %}
+                        </div>
+                        <div class="description-column">
+                            {% if car.powerSteering %}
+                                <p class="description-info">Усилитель руля</p>
+                                <p>{{car.powerSteering}}</p>
+                            {% endif %}
+                            {% if car.comfort %}
+                                <p class="description-info">Комфорт</p>
+                                <p>
+                                    {% for option in car.getComfort %}
+                                        {{option}} &bull;
+                                    {% endfor %}
+                                </p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <button class="extra-info-button">Показать ещё</button>
+                <div class="flex">
+                    <div style="width: 50%;"><p>Объявление создано {{car.getDate}}</p></div>
+                    <div style="width: 50%;"><p>ID авто <span style="font-weight: bold;">{{car.id}}</span></p></div>
+                    
+                </div>
+            </div>
+            <div class="car-detailed-top-info">
+                <div>
+                    <div class="display-j-a">
+                        <h3>{{car.brand.name}} {{car.model}} {{car.year}}</h3>
+                        <button class="car-display-favorite" style="color: #881588" data-car='{{car.id}}'>
+                            <i class="fa-regular fa-heart" id="favorite-icon"></i>
+                            <i class="fa-solid fa-heart" id="favorite-icon"></i>
+                            
+                        </button>
+                    </div>
+                    
+                    <div class="car-price">
+                        <p style="font-weight: bold;color: #27a627; font-size: 22px">{{ car.price }} $</p>
+                        <p>{{car.getGrivna}} грн</p>
+                    </div>
+                </div>
+                <div class="owner-info mt-10">
+                    <div class="display-j-a" style="justify-content: flex-start; gap: 8px;">
+                        <div class="owner-img">
+                            {% if car.owner.image %}
+                                <img src="{{car.owner.image}}" alt="">
+                            {% else %}
+                                <img src="https://res.cloudinary.com/dfw6re67i/image/upload/v1775640730/15501_wpw6tr.png" alt="">
+                            {% endif %}
+                        </div>
+                        <div class="owner-description">
+                            <p>Продавец</p>
+                            <h3>{{car.owner.name}}</h3>
+                        </div>
+                        
+                    </div>
+                    {% if car.status != "Sold" %}
+                        <div class="phone-button center mt-10">
+                            <button class="phoneButton">({{car.owner.numberFDigits}}) XXX XX XX</button>
+                        </div>
+                        <div class="chat-button center mt-10">
+                            <button><i class="fa-regular fa-message"></i> Написать в чат</button>
+                        </div>
+                        {% if user != car.owner %}
+                            <div class="purchase-button center mt-10">
+                                <button class="purchaseButton" onclick="purchase()">Приобрести</button>
+                                <div class="ether-preview hidden">
+                                    <h4 class="info">Стоимость в Ether: </h4>
+                                </div>
+                            </div>
+                        {% endif %}
+                    {% else %}
+                        <div style="text-align: center;">
+                            <h3>Автомобиль продан</h3>
+                        </div>
+                    {% endif %}
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    {{ abi|json_script:"abi-data" }}
+    <script src="https://cdn.jsdelivr.net/npm/web3@4.5.0/dist/web3.min.js"></script>
+    <script>
+        let rate
+        async function etherRatio(){
+            try {
+                const response = await fetch('https://min-api.cryptocompare.com/data/price?fsym=ETH&tsyms=USD');
+                const data = await response.json();
+                return data.USD
+            } catch (error) {
+                console.error('Error', error);
+            }
+            
+        }
+
+        async function purchase(){
+            if (window.ethereum) {
+                const ratio=await etherRatio()
+                if(ratio){
+                    const contractAddress = "{{ address }}";
+                    const abi = JSON.parse(document.getElementById('abi-data').textContent);
+                    const web3 = new Web3(window.ethereum);
+                    const contract = new web3.eth.Contract(abi, contractAddress);
+                    const accounts = await window.ethereum.request({ 
+                        method: 'eth_requestAccounts' 
+                    });
+                    const usd = "{{car.price}}";
+                    const eth = usd / ratio;
+                    const tx= await web3.eth.sendTransaction({
+                        from: window.ethereum.selectedAddress,
+                        to: contractAddress,
+                        value: web3.utils.toWei(eth.toString(), 'ether'),
+                        data: '0x' 
+                    })
+
+                    const csrftoken = "{{ csrf_token }}";
+                    const response = await fetch('/auto/checkPurchase/', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRFToken': csrftoken
+                        },
+                        body: JSON.stringify({
+                            id: "{{car.id}}",
+                            tx_hash: tx.transactionHash
+                        })
+                    }).then(response => response.json().then(data=>{
+                        if(response.ok){
+                            window.location.href = "/";
+                        }
+                    }))
+
+                }
+                
+            }
+        }
+
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            rate= await etherRatio()
+            extraInfo=document.querySelector(".car-extra-info")
+            infoButton=document.querySelector(".extra-info-button")
+            if (extraInfo.scrollHeight==0){
+                infoButton.classList.add("hidden")
+            }
+
+            infoButton.addEventListener('click', (event)=>  {
+                if (infoButton.classList.contains("active")){
+                    infoButton.classList.toggle("active")
+                    extraInfo.style.height=`${extraInfo.scrollHeight}px`
+                    infoButton.textContent="Скрыть"
+                }
+                else{
+                    extraInfo.style.height=`0px`
+                    infoButton.classList.toggle("active")
+                    infoButton.textContent="Показать ещё"
+                }
+            });
+            if(`{{car.description}}`){
+                descButton=document.querySelector(".extra-description-button")
+                desc=document.querySelector(".car-description")
+                if (desc.scrollHeight<60){
+                    descButton.classList.add("hidden")
+                }
+                descButton.addEventListener('click', (event)=>  {
+                    if (descButton.classList.contains("active")){
+                        descButton.classList.toggle("active")
+                        desc.style.height="60px"
+                        descButton.textContent="Показать ещё"
+                    }
+                    else{
+                        descButton.classList.toggle("active")
+                        desc.style.height=`${desc.scrollHeight}px`
+                        descButton.textContent="Скрыть"
+                    }
+                });
+            }
+
+            let scrollValue=0
+            const scroll=document.querySelector(".image-scroll")
+            const images=document.querySelectorAll('.scroll-image')
+            const right=document.querySelector(".scroll.right")
+            if(images.length==0){
+                right.disabled=true
+            }
+            document.querySelectorAll(".scroll").forEach(b=>{
+                b.addEventListener("click",event=>{
+                    
+                    if(b.classList.contains("left")){
+                        scrollValue+=710
+                        scroll.style.transform=`translateX(${scrollValue}px)`
+                        
+                        if(scrollValue==0){
+                            b.disabled=true
+                        }
+                        else{
+                            b.disabled=false
+                        }
+                        right.disabled=false
+                    }
+                    else{
+                        scrollValue-=710
+                        scroll.style.transform=`translateX(${scrollValue}px)`
+                        const left=document.querySelector(".scroll.left")
+                        if(scrollValue==(images.length*(-710))){
+                            b.disabled=true
+                        }
+                        else{
+                            b.disabled=false
+                        }
+                        left.disabled=false
+                    }
+                })
+            })
+            phone=document.querySelector(".phone-button")
+            phone.addEventListener("click", event=>{
+                phone.classList.toggle("active")
+                b=phone.querySelector(".phoneButton")
+                if(phone.classList.contains("active")){
+                    b.innerText="{{car.owner.phoneNumber}}"
+                }
+                else{
+                    b.innerText="({{car.owner.numberFDigits}}) XXX XX XX"
+                }
+            })
+
+            purchaseB=document.querySelector(".purchaseButton")
+            etherPreview=document.querySelector(".ether-preview")
+            purchaseB.addEventListener('mouseenter', () => {
+                etherPreview.classList.remove("hidden")
+                etherPreview.querySelector(".info").textContent="Стоимость в Ether: "+("{{car.price}}"/rate)
+            });
+            purchaseB.addEventListener('mouseleave', () => {
+                etherPreview.classList.add("hidden")
+                etherPreview.querySelector(".info").textContent=""
+            });
+            
+        })
+
+        
+    </script>
+    <script src="{% static 'auto/favorite.js' %}"></script>
+    
+</body>
+</html>

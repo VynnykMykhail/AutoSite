@@ -1,0 +1,199 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'auto/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'auto/footer.css' %}">
+    <link rel="stylesheet" href="{% static 'auto/admin-panel.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+</head>
+<body>
+    {% include "header.html" %}
+    {% csrf_token %}
+    <div class="main" style="background-color: white;">
+        <div class="flex" style="padding-top: 20px;">
+            <div class="admin-selection">
+                <!-- <button class="admin-select-button selected" data-type=".brand">Добавить бренд</button> -->
+                <button class="admin-select-button selected" data-type=".content-info">Краткая информация</button>
+                <button class="admin-select-button" data-type=".content-car">Авто</button>
+                <button class="admin-select-button" data-type=".content-user">Пользователи</button>
+                
+            </div>
+            <div class="admin-content">
+                <!-- <div class="content brand">
+                    <form class="form">
+                        <div>
+                            <input type="file" accept="image/*" class="imageInput" name="image">
+                            <img class="preview" src="#" style="display:none; max-width: 100px; max-height: 100px; object-fit: cover; margin-top: 10px;">
+                        </div>
+                        <div><input type="text" name="name" placeholder="Название бренда"></div>
+                        <button type="submit">Подтвердить</button>
+                        <div class="error"></div>
+                    </form>
+                </div> -->
+                <div class="content content-info">
+                    <div style="display: flex; justify-content: center;">
+                        <div style="display: flex; width: 600px; gap: 10px; flex-wrap: wrap;">
+                            <div class="profile-short-info"><i class="fa-solid fa-car"></i><div class="info-content">{{info.carCount}} машин</div></div>
+                            {% if info.carsWeek %}
+                                <div class="profile-short-info"><i class="fa-solid fa-car"></i><div class="info-content">{{info.carsWeek}} предложений создано за неделю</div></div>
+                            {% endif %}
+                            
+                            <div class="profile-short-info"><i class="fa-solid fa-users"></i><div class="info-content">{{info.userCount}} пользователей</div></div>
+                            {% if info.usersWeek %}
+                                <div class="profile-short-info"><i class="fa-solid fa-users"></i><div class="info-content">{{info.usersWeek}} зарегистрировалось за неделю</div></div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                <div class="content content-car hidden">
+                    <input type="text" class="filter car" data-type=".car-item" placeholder="Название авто/почта или телефон продавца">
+                    <div class="car-list mt-10">
+                        {% for car in cars %}
+                            {% include "admin-car.html" %}
+                        {% endfor %}
+                    </div>
+                    <button class="load-more common-button car">Загрузить ещё</button>
+                </div>
+
+                <div class="content content-user hidden">
+                    <input type="text" class="filter user" data-type=".user-item" placeholder="Почта/номер телефона">
+                    <div class="user-list" style="display: flex; flex-direction: column; gap: 10px;">
+                        {% for user in users %}
+                            {% include "admin-user.html" %}
+                        {% endfor %}
+                    </div>
+                    <button class="load-more common-button user">Загрузить ещё</button>
+                </div>
+            </div>
+    </div>
+    <script>
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.content').forEach(div=>{
+                const f=div.querySelector('.form')
+                url=""
+                if (div.classList.contains("brand")){
+                    url="/auto/admin/addBrand"
+                }
+                else if(div.classList.contains("car")){
+                    url="/auto/addCar"
+                }
+                if(div.classList.contains("brand")){
+                    const imageInput = div.querySelector('.imageInput');
+                    const preview = f.querySelector('.preview');
+                    imageInput.addEventListener('change', function(event) {
+                        const file = event.target.files[0];
+                        if (file) {
+                            preview.src = URL.createObjectURL(file);
+                            preview.style.display = 'block';
+                        }
+                    });
+                }
+                if(f){
+                    f.addEventListener('submit', function(e) {
+                        event.preventDefault();
+                        const error=f.querySelector(".error")
+                        const data= new FormData(this)
+                        const csrftoken = "{{ csrf_token }}";
+                        fetch(url, {
+                            method: 'POST',
+                            body: data,
+                            headers: {
+                                'X-CSRFToken': csrftoken,
+                            }
+                        })
+                        .then(response => response.json().then(data=>{
+                            error.innerText=""
+                            if(!response.ok){
+                                error.innerText=data.error
+                            }
+                        }))
+                        
+                    })
+                }
+            });
+            document.querySelectorAll(".admin-select-button").forEach(b=>{ 
+                b.addEventListener('click', event=>{
+                    if (b.classList.contains("selected")==false){
+                        document.querySelectorAll(".admin-select-button").forEach(btn=>{
+                            btn.classList.remove("selected")
+                        })
+                        b.classList.add("selected")
+                        document.querySelectorAll(".content").forEach(div=>{
+                            if(!div.classList.contains("hidden")) div.classList.add("hidden")
+                        })
+                        const target=b.getAttribute("data-type")
+                        const targetDiv=document.querySelector(target)
+                        targetDiv.classList.remove("hidden")
+                    }
+                })
+            })
+            document.querySelectorAll('.filter').forEach(input=>{
+                input.addEventListener("change",function(){
+                    document.querySelectorAll(input.getAttribute("data-type")).forEach(item=>{  
+                        if (input.classList.contains("car")){
+                            if(item.querySelector('.name').textContent.toLowerCase().includes(this.value.toLowerCase())||item.querySelector('.user-info').textContent.toLowerCase().includes(this.value.toLowerCase())){
+                                item.style.display=''
+                            }
+                            else{
+                                item.style.display='none'
+                            }
+                        }
+                        else if(input.classList.contains("user")){
+                            let email=item.querySelector('.user-email')
+                            let phone=item.querySelector(".user-phone")
+                            if(email&&email.textContent.toLowerCase().includes(this.value.toLowerCase())){
+                                item.style.display=''
+                            }
+                            else if(phone&&phone.textContent.toLowerCase().includes(this.value.toLowerCase())){
+                                item.style.display=''
+                            }
+                            else{
+                                item.style.display='none'
+                            }
+                        }
+                        
+                    })
+                })
+            })
+
+        document.querySelectorAll(".load-more").forEach(loadMore=>{
+            let param
+            let div
+            let containerName
+            if(loadMore.classList.contains("car")){
+                param="car"
+                div="car-item"
+                containerName="car-list"
+            }
+            else if(loadMore.classList.contains("user")){
+                param="user"
+                div="user-item"
+                containerName="user-list"
+            }
+            loadMore.addEventListener("click",event=>{
+            const Ids = Array.from(document.querySelectorAll(`.${div}`)).map(item => item.getAttribute("data-id")); 
+            const params = new URLSearchParams();
+            Ids.forEach(id => params.append('displayed_ids[]', id));
+            params.append(`${param}`,true)
+
+            fetch(`/auto/adminPanel/?${params.toString()}`,{method: 'POST',credentials: 'include'})
+                .then(response => response.json())
+                .then(data => {
+                    const container = document.querySelector(`.${containerName}`);
+                    container.insertAdjacentHTML('beforeend', data.html);
+            });
+        })
+        })
+        
+            
+
+            
+        })
+    </script>
+</body>
+</html>

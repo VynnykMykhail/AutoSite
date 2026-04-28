@@ -1,0 +1,115 @@
+<form class="search-form">
+            <div class="search">
+                <h1 style="margin-top: 10px">Фильтры</h1>
+                <div style="display: flex; gap: 10px">
+                    <div class="search-input-select s1">
+                        <input  class="search-filter-check" type="checkbox" name="select" value="1" style="display: none;" checked>
+                        <button class="search-filter selected">Все</button>
+                    </div>
+                    <div class="search-input-select s2">
+                        <input class="search-filter-check" type="checkbox" name="select" value="2" style="display: none;">
+                        <button class="search-filter">Использованные</button>
+                    </div>
+                    <div class="search-input-select s3">
+                        <input class="search-filter-check" type="checkbox" name="select" value="3" style="display: none;">
+                        <button class="search-filter">Новые</button>
+                    </div>
+                    
+                </div>
+                <div class="filter-selections">
+                    
+                    <div class="select-button type">
+                        <p class="selection-info">Тип транспорта</p>
+                        <p class="selection-selected" data-value="0" data-type="vehicle-type">Все типы транспорта</p>
+                        <button class="arrow"><i class="fa-solid fa-angle-down"></i></button>
+                        <div class="select-box type hidden" data-type="type">
+                            <div class="option checked" data-value="0"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                <span class="select-text">Все типы транспорта</span></div>
+                            {% for type in types %}
+                                <div class="option" data-value="{{ type.id }}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                    <span class="select-text">{{ type.name }}</span></div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="select-button" >
+                        <p class="selection-info">Марки</p>
+                        <p class="selection-selected" data-value="" data-type="brand"></p>
+                        <button class="arrow"><i class="fa-solid fa-angle-down"></i></button>
+                        <div class="select-box brand hidden" data-type="brand">
+                            {% for brand in brands %}
+                                <div class="option" data-value="{{ brand.id }}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                    <img src="{{ brand.icon }}" alt="" style="width: 20px; height: 20px;">
+                                    <span class="select-text">{{ brand.name }}</span></div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="select-button">
+                        <p class="selection-info">Год выпуска</p>
+                        <p class="selection-selected" data-value="" data-type="year"></p>
+                        <button class="arrow"><i class="fa-solid fa-angle-down"></i></button>
+                        <div class="select-box hidden year" >
+                            <div style="display: flex;">
+                                <div style="display: block; overflow: auto; max-height: 300px; width: 50%;" class="from">
+                                    <h3>От</h3>
+                                    {% for year in years %}
+                                        <div class="option from{{year}}" data-value="{{ year }}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                            <span class="select-text">{{ year }}</span></div>
+                                    {% endfor %}
+                                </div>
+                                <div style="display: block; overflow: auto; max-height: 300px; width: 50%;" class="to">
+                                    <h3>До</h3>
+                                    {% for year in years %}
+                                        <div class="option to{{year}}" data-value="{{ year }}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                            <span class="select-text">{{ year }}</span></div>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                    <div class="select-button" >
+                        <p class="selection-info">Цена</p>
+                        <p class="selection-selected" data-value="" data-type="price"></p>
+                        <button class="arrow"><i class="fa-solid fa-angle-down"></i></button>
+                        <div class="select-box hidden price" style="flex-direction: row;" data-type="price">
+                            <input class="price-input from" type="number" placeholder="От" min="0" max="1000000">
+                            <input class="price-input to" type="number" placeholder="До" min="0" max="1000000">
+                        </div>
+                    </div>
+                    <div class="select-button" data-type="type">
+                        <p class="selection-info">Регион</p>
+                        <p class="selection-selected" data-value="" data-type="region"></p>
+                        <button class="arrow"><i class="fa-solid fa-angle-down"></i></button>
+                        <div class="select-box hidden region multi" data-type="region">
+                            {% for region in regions %}
+                                <div class="option" data-value="{{ region.name }}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                    <span class="select-text">{{ region.name }}</span></div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="select-button">
+                        <p class="selection-info">Топливо</p>
+                        <p class="selection-selected" data-value="" data-type="fuel"></p>
+                        <button class="arrow"><i class="fa-solid fa-angle-down"></i></button>
+                        <div class="select-box hidden fuel multi" data-type="fuel">
+                            {% for fuel in fuels %}
+                                <div class="option" data-value="{{ fuel.id }}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                    <span class="select-text">{{ fuel.name }}</span></div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="select-button">
+                        <p class="selection-info">Коробка передач</p>
+                        <p class="selection-selected" data-value="" data-type="gear"></p>
+                        <button class="arrow"><i class="fa-solid fa-angle-down"></i></button>
+                        <div class="select-box hidden gear multi" data-type="transmission">
+                            {% for transmission in transmissions %}
+                                <div class="option" data-value="{{ transmission.id }}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                    <span class="select-text">{{ transmission.name }}</span></div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="filter-search">Поиск</button>
+            </div>
+        </form>

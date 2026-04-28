@@ -1,0 +1,106 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Регистрация</title>
+    <link rel="stylesheet" href="{% static 'auto/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'auto/register-login.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+</head>
+<body>
+    {% include "header.html" %}
+    {% load socialaccount %}
+    <div class="main">
+        <div style="display:flex; justify-content: center;">
+            <div class="login-info">
+                <form class="form">
+                    {% csrf_token %}
+                    <div>
+                        <input type="text" minlength="4" maxlength="25" name="name" placeholder="Имя" required>
+                    </div>
+                    <div>
+                        <input type="text" minlength="4" maxlength="25" name="surname" placeholder="Фамилия" required>
+                    </div>
+                    <div>
+                        <input type="text" minlength="12" maxlength="30" name="email" placeholder="Почта или номер телефона (380...)" required>
+                    </div>
+
+                    <div class="extra-info" style="position: relative;">
+                        <input type="password" minlength="10" maxlength="25" name="password" placeholder="Пароль" required>
+                        <button type="button" class="field-info-button">
+                            i
+                        </button>
+                        <div class="field-info hidden">
+                            <p>Пароль должен быть длиной минимум в 10 символов</p>
+                            <p>Пароль должен содержать буквы, цифры, заглавную букву</p>
+                        </div>
+                    </div>
+                    <div>
+                        <input type="password" name="password_repeat" placeholder="Повторите пароль" required>
+                    </div>
+
+                    <div>
+                        <button type="button" class="submit">Зарегистрироваться</button>
+                    </div>
+
+                    <div>
+                        <a href="/auto/login">Или войти?</a>
+                    </div>
+
+                    <div style="display: flex; justify-content: center;">
+                        <a href="{% provider_login_url 'google' %}" style="color: black; text-decoration: none;">
+                            <div class="google-div">
+                                <img src="https://res.cloudinary.com/dfw6re67i/image/upload/v1776775748/google-logo_uo6zdv.png" alt="" class="social-icon">
+                                Войти с помощью Google
+                            </div>
+                        </a>
+                    </div>
+                    <div class="error">
+
+                    </div>
+            </form>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll(".extra-info").forEach(div=>{
+                button=div.querySelector(".field-info-button")
+                button.addEventListener("click", event=>{
+                    div.querySelector(".field-info").classList.toggle("hidden")
+                })
+            })
+            submit=document.querySelector(".submit")
+            submit.addEventListener("click", event=>{
+                
+                f=document.querySelector(".form")
+                if(f.reportValidity()){
+                    const error=f.querySelector(".error")
+                    error.innerText=""
+                    const data= new FormData(f)
+                    const csrftoken = "{{ csrf_token }}";
+                    fetch('/auto/register', {
+                        method: 'POST',
+                        body: data,
+                        headers: {
+                            'X-CSRFToken': csrftoken,
+                        }
+                    })
+                    .then(response => response.json().then(data=>{
+                            if(!response.ok){
+                                error.innerText=data.error
+                            }
+                            else{
+                                window.location.href="/"
+                            }
+                        })
+                    )
+                }
+            })
+        })
+    </script>
+</body>
+</html>

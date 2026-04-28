@@ -1,0 +1,27 @@
+<div class='user-item' style="position: relative;" data-id="{{user.id}}">
+    <div style="display: flex; gap: 5px; align-items: center;">
+        <div class="user-image">
+            {% if user.image %}
+                <img src="{{user.image}}" alt="">
+            {% else %}
+                <img src="https://res.cloudinary.com/dfw6re67i/image/upload/v1775640730/15501_wpw6tr.png" alt="">
+            {% endif %}
+        </div>
+        <div style="width: 30%;">
+            <p>{{user.name}} {{user.surname}}</p>
+        </div>
+        <div style="width: 40%;">
+                {% if user.email %}
+                    <p class="user-email">Почта: {{user.email}}</p>
+                {% endif %}
+                {% if user.phoneNumber %}
+                    <p class="user-phone">Тел: {{user.phoneNumber}}</p>
+                    
+                {% endif %}
+        </div>
+        <div style="width: 10%;">
+            <p>Роль: {{user.role.name}}</p>
+        </div>
+    </div>
+    <a href="/auto/admin/editUser/{{user.id}}/" class="user-item-edit"><i class="fa-solid fa-pen"></i></a>
+</div>

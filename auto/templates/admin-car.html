@@ -1,0 +1,18 @@
+<div class="car-item" data-id="{{car.id}}">
+        <div class="car-item-image">
+            <a href="/auto/cars/{{ car.id }}"><img src="{{car.image}}" alt=""></a>
+        </div>
+        <div class="car-item-info">
+            <a href="/auto/cars/{{ car.id }}"><h2 class="name">{{ car.brand.name }} {{ car.model }} {{car.year}}</h2></a>
+            <p>Продавец: {{car.owner.name}}</p>
+            <p class="user-info">
+                {% if car.owner.email %}
+                    Почта: {{car.owner.email}}
+                {% endif %}
+                {% if car.owner.phoneNumber %}
+                    Тел: {{car.owner.phoneNumber}}
+                {% endif %}
+            </p>
+        </div>
+        <a href="/auto/editCar/{{car.id}}" class="car-item-edit"><i class="fa-solid fa-pen"></i></a>
+</div>

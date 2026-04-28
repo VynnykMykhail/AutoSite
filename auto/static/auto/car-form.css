@@ -1,0 +1,119 @@
+.selectable{
+    position: relative;
+}
+.selected{
+    width: 150px;
+    height: 40px;
+    border: 1px gray solid;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.selected.disabled{
+    pointer-events: none;
+    background-color: rgb(216, 216, 216);
+}
+
+.selected p{
+    margin: 0;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+
+.selectable .icon{
+    width: 20px;
+    height: 20px;
+    border-width: 1px;
+    border-radius: 5px;
+    border-style: solid;
+    display: flex;
+}
+
+.form{
+    padding-left: 30px;
+}
+
+.form-selection{
+    position: absolute;
+    padding: 10px;
+    background-color: white;
+    border: 1px gray solid;
+    z-index: 300;
+    max-height: 300px;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-selection.hidden{
+    display: none;
+}
+
+.input-error{
+    color: red;
+}
+
+.input{
+    padding: 5px;
+    width: 150px;
+    border-radius: 5px;
+    border-style: solid;
+}
+
+.description-input{
+    width: 450px;
+    height: 200px;
+    font-size: 16px;
+    resize: none;
+}
+
+.image-input input[type="file"]::file-selector-button, .image-delete, .image-button, .image-remove {
+  background-color: white;
+  padding: 5px;
+  border: 1px gray solid;
+  border-radius: 5px;
+  transition: 0.2s ease;
+}
+
+.image-input input[type="file"]::file-selector-button:hover, .image-delete:hover, .image-button:hover, .image-remove:hover{
+    background-color: rgb(224, 224, 224);
+}
+
+.mileage-new{
+    width: fit-content;
+}
+.option{
+    display: flex;
+    gap: 5px;
+    align-items: center;
+}
+.option.hidden{
+    display: none;
+}
+
+.option.active i{
+    display: block;
+}
+
+.option:not(.active) i{
+    display: none;
+}
+
+
+.submit{
+    font-size: 16px;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px gray solid;
+    background-color: white;
+    transition: 0.2 ease;
+}
+
+.submit:hover{
+    background-color: rgb(224, 224, 224);
+}

@@ -1,0 +1,162 @@
+{% load socialaccount %}
+
+
+<div class="editable"> 
+    <div class="flex-align" style="gap: 10px">
+        <div style="width: 300px;">
+            {% if targetUser.image %}
+                <img src="{{targetUser.image}}" alt="" class="profile-image-big">
+            {% else %}
+                <img src="https://res.cloudinary.com/dfw6re67i/image/upload/v1775640730/15501_wpw6tr.png" alt="" class="profile-image-big">
+            {% endif %}
+            <form class="form deleteImage">
+                <button class="submit" {% if targetUser.image is None %} disabled {% endif %}><i class="fa-solid fa-trash"></i></button>
+            </form>
+        </div>
+        <button class="edit-button profile-button">Изменить</button>
+    </div>
+    <div class="profile-input-form image hidden">
+        <form class="form image">
+            <div>
+                <input type="file" accept="image/*" class="imageInput" name="image">
+                <button class="submit profile-button" disabled>Подтвердить</button>
+            </div>
+            <div class="error"></div>
+        </form>
+        
+    </div>
+    
+</div>
+<div class="editable  mt-10">
+    <div class="flex-align" style="gap: 10px;">
+        <div class="flex" style="width: 300px;">
+            <p style="width: 30%;">Имя:</p>
+            <p class="data">{{targetUser.name}}</p>
+        </div>
+        <button class="edit-button profile-button">Изменить</button>
+    </div>
+    <div class="profile-input-form name hidden">
+        <form class="form name">
+            <div class="flex-align" style="gap: 10px;">
+                <div style="width: 300px;"><input class="input profile-input" minlength="4" maxlength="25" type="text" name="name" placeholder="Введите имя"></div>
+                
+                <button class="submit profile-button">Подтвердить</button>
+            </div>
+            <div class="error"></div>
+        </form>
+    </div>
+</div>
+<div class="editable  mt-10">
+    <div class="flex-align" style="gap: 10px;">
+        <div class="flex" style="width: 300px;">
+            <p style="width: 30%;">Фамилия:</p>
+            <p class="data">{{targetUser.surname}}</p>
+        </div>
+        <button class="edit-button profile-button">Изменить</button>
+    </div>
+    <div class="profile-input-form surname hidden">
+        <form class="form surname">
+            <div class="flex-align" style="gap: 10px;">
+                <div style="width: 300px;"><input class="input profile-input" minlength="4" maxlength="25" type="text" name="surname" placeholder="Введите фамилию"></div>
+                
+                <button class="submit profile-button">Подтвердить</button>
+            </div>
+            <div class="error"></div>
+        </form>
+    </div>
+</div>
+{% if targetUser.socialaccount_set.all %}
+    
+{% else %}
+    <div class="editable  mt-10">
+        <div class="flex-align" style="gap: 10px;">
+            <div class="flex" style="width: 300px;">
+                <p style="width: 30%;">Эл. почта:</p>
+                {% if targetUser.email %}
+                    <p class="data">{{targetUser.email}}</p>
+                {% else %}
+                    <p class="data">не указано</p>
+                {% endif %}
+            </div>
+            <button class="edit-button profile-button">Изменить</button>
+        </div>
+        <div class="profile-input-form email hidden">
+            <form class="form email">
+                <div class="flex-align" style="gap: 10px;">
+                    <div style="width: 300px;"><input class="input profile-input" minlength="12" maxlength="30" type="email" name="email" placeholder="@gmail.com"></div>
+                    
+                    <button class="submit profile-button">Подтвердить</button>
+                </div>
+                <div class="error"></div>
+            </form>
+        </div>
+    </div>
+{% endif %}
+<div class="editable mt-10">
+    <div class="flex-align" style="gap: 10px;">
+        <div class="flex" style="width: 300px;">
+            <p style="width: 30%;">Телефон: </p>
+            {% if targetUser.phoneNumber %}
+                <p class="data">{{targetUser.phoneNumber}}</p>
+            {% else %}
+                <p class="data">не указано</p>
+            {% endif %}
+        </div>
+        <button class="edit-button profile-button">Изменить</button>
+    </div>
+    <div class="profile-input-form phone hidden">
+        <form class="form phone">
+            <div class="flex-align" style="gap: 10px;">
+                <div style="width: 300px;"><input class="input profile-input" type="text" minlength="12" maxlength="12" name="phoneNumber" placeholder="Введите номер телефона"></div>
+                
+                <button class="submit profile-button">Подтвердить</button>
+            </div>
+            <div class="error"></div>
+        </form>
+    </div>
+</div>
+{% if user.isAdmin and targetUser != user %}
+    <div class="editable  mt-10">
+    <div class="flex-align" style="gap: 10px;">
+        <div class="flex" style="width: 300px;">
+            <p style="width: 30%;">Роль:</p>
+            <p class="data">{{targetUser.role.name}}</p>
+        </div>
+        <button class="edit-button profile-button">Изменить</button>
+    </div>
+    <div class="profile-input-form role hidden">
+        <form class="form role">
+            <div class="flex-align" style="gap: 10px;">
+                <select class="select" name="role" id="">
+                    {% for role in roles %}
+                        <option class="o{{role.id}}" value="{{role.id}}">{{role.name}}</option>
+                    {% endfor %}
+                </select>
+                <button class="submit profile-button">Подтвердить</button>
+            </div>
+            <div class="error"></div>
+        </form>
+    </div>
+</div>
+{% endif %}
+<div class="editable mt-10">
+    <div class="flex-align" style="gap: 10px;">
+        <div class="flex" style="width: 300px;">
+            <p style="width: 30%;">Пароль</p>
+        </div>
+        <button class="edit-button profile-button">Изменить</button>
+    </div>
+    <div class="profile-input-form password hidden">
+        <form class="form password">
+            <div class="flex-align" style="gap: 10px;">
+                <div style="width: 300px;">
+                    <input class="input profile-input password" minlength="10" maxlength="25" type="password" name="password" placeholder="Введите пароль">
+                    <input class="input profile-input passwordRepeat" type="password"  placeholder="Повторите пароль">
+                </div>
+                
+                <button class="submit profile-button">Подтвердить</button>
+            </div>
+            <div class="error"></div>
+        </form>
+    </div>
+</div>

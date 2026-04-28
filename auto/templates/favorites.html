@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Избранное</title>
+    <link rel="stylesheet" href="{% static 'auto/styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+</head>
+<body style="background-color: white">
+    
+    {% include "header.html" %}
+    {% csrf_token %}
+    <div class="main">
+
+        {% if loading %}
+        <div>
+            <h3>Загрузка...</h3>
+        </div>
+        {% else %}
+            {% if favorites|length > 0 %}
+                {% for car in favorites %}
+                    <div class="favorite-item">
+                        <div style="width: 300px">
+                                <a href="/auto/cars/{{ car.id }}"><img class="favorite-image" src="{{car.image}}" alt=""></a>
+                        </div>
+                        <div class="favorite-info">
+                                <a href="/auto/cars/{{ car.id }}" class="favorite-link"><h3>{{car.brand.name}} {{car.model}}</h3></a>
+                            
+                            <div class="car-price">
+                                    <p style="font-weight: bold;color: #27a627; font-size: 22px">{{ car.price }} $</p>
+                                    <p>{{car.getGrivna}} грн</p>
+                            </div>
+                            
+                            <div style="display: flex; font-size: 16px; justify-content: space-between">
+                                    <p class="favorite-data"><i class="fa-solid fa-gauge-high"></i>
+                                        {% if car.mileage == 0 %}
+                                            Новый
+                                        {% else %}
+                                            {{car.mileage}} тыс. км
+                                        {% endif %}
+                                    </p>
+                                    <p class="favorite-data">
+                                        {% if car.transmission.name == "Автомат" %}
+                                            <i class="fa-solid fa-a"></i>
+
+                                        {% elif car.transmission.name == "Вариатор" %}
+                                            <i class="fa-solid fa-b"></i>
+
+                                        {% elif car.transmission.name == "Редуктор" %}
+                                            <i class="fa-solid fa-p"></i>
+                                        {% else %}
+                                            <i class="fa-solid fa-m"></i>
+                                        {% endif %}
+                                        {{car.transmission.name}}
+                                    </p>
+                                </div>
+                                <div style="display: flex; font-size: 16px; justify-content: space-between">
+                                    <p class="favorite-data">
+                                        {% if car.fuel.name == "Бензин" %}
+                                            <i class="fa-solid fa-gas-pump"></i>
+                                            {{car.fuel.name}}
+                                            {% if car.engine_volume != 0 %}
+                                                {{car.engine_volume}} л
+                                            {% endif %}
+                                        {% elif car.fuel.name == "Электрический" %}
+                                            <i class="fa-solid fa-battery-full"></i>
+                                            {{car.fuel.name}} {{car.engine_volume}} кВт-ч
+                                        {% else %}
+                                            <i class="fa-solid fa-gas-pump"></i> {{car.fuel.name}}
+                                            {% if car.engine_volume != 0 %}
+                                                {{car.engine_volume}} л
+                                            {% endif %}
+                                        {% endif %}
+                                    </p>
+                                    <p class="favorite-data"><i class="fa-solid fa-location-dot"></i> {{car.area}}</p>
+                                </div>
+                        </div>
+                        <div class="owner-info" style="width: 30%;">
+                                <div class="display-j-a" style="justify-content: flex-start; gap: 8px;">
+                                    <div class="owner-img">
+                                        {% if car.owner.image %}
+                                            <img src="{{car.owner.image}}" alt="">
+                                        {% else %}
+                                            <img src="https://res.cloudinary.com/dfw6re67i/image/upload/v1775640730/15501_wpw6tr.png" alt="">
+                                        {% endif %}
+                                    </div>
+                                    <div class="owner-description">
+                                        <p>Продавец</p>
+                                        <h3>{{car.owner.name}}</h3>
+                                    </div>
+                                    
+                                </div>
+                                <div class="phone-button center mt-10" data-full="{{car.owner.phoneNumber}}" data-part="({{car.owner.numberFDigits}}) XXX XX XX">
+                                    <button class="phoneButton">({{car.owner.numberFDigits}}) XXX XX XX</button>
+                                </div>
+                                <div class="chat-button center mt-10">
+                                    <button><i class="fa-regular fa-message"></i> Написать в чат</button>
+                                </div>
+                                <div style="display: flex; flex-direction: column; align-items: center; width: 40%;" class="mt-10">
+                                    <button class="car-display-favorite" style="color: #881588;" data-car='{{car.id}}'>
+                                        <i class="fa-regular fa-heart" id="favorite-icon"></i>
+                                        <i class="fa-solid fa-heart" id="favorite-icon"></i>
+                                    </button>
+                                    <p style="margin: 5px 0 0 0;">Убрать</p>
+                                </div>
+                            </div>
+
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div>
+                    <h2>Нет избранных</h2>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+<script>
+    
+    function fetchData(){
+        const favoriteIds = JSON.parse(localStorage.getItem('favorites') || '[]');
+        const csrftoken = "{{ csrf_token }}";
+        fetch('/auto/favorites/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': csrftoken,
+            },
+            body: JSON.stringify({ ids: favoriteIds })
+        })
+        .then(response => response.text())
+        .then(html => {
+            document.body.innerHTML = html;
+            updateFavoriteButtonsUI()
+            addEvents()
+            document.querySelectorAll('.car-display-favorite').forEach(button => {
+                button.addEventListener('click', (event)=>  {
+                    fetchData();
+                });
+            });
+            pageLoaded()
+        });
+    }
+    function pageLoaded(){
+        document.querySelectorAll(".phone-button").forEach(phone=>{
+            phone.addEventListener("click", event=>{
+                phone.classList.toggle("active")
+                b=phone.querySelector(".phoneButton")
+                if(phone.classList.contains("active")){
+                    b.innerText=phone.getAttribute("data-full")
+                }
+                else{
+                    b.innerText=phone.getAttribute("data-part")
+                }
+            })
+        })
+        
+    }
+    document.addEventListener('DOMContentLoaded', (event) => {
+        fetchData();
+    });
+
+  
+
+
+</script>
+<script src="{% static 'auto/favorite.js' %}"></script>
+</body>
+
+
+</html>

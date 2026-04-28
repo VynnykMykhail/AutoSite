@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Все марки</title>
+    <link rel="stylesheet" href="{% static 'auto/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'auto/footer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+</head>
+<body>
+    {% include "header.html" %}
+    <div class="main" style="background-color: white; margin-top: 0px;">
+        {% for country in countries %}
+            <div>
+                {% if country == "" %}
+                    <h2 style="margin-top: 0px;">Другое</h2>
+                {% else %}
+                    <h2>{{country}}</h2>
+                {% endif %}
+                <div style="display: flex; flex-wrap: wrap; gap: 18px;" class="mt-10">
+                    {% for brand in brands %}
+                        
+                        {% if brand.country == country %}
+                            <a class="car-brand-link" href="/auto/searchResults/?brand={{brand.id}}">
+                                <div class="car-brand" style="width: 100px;">
+                                    <img src="{{brand.icon}}" alt="">
+                                    <p>{{brand.name}}</p>
+                                </div>
+                            </a>
+                        {% endif %}
+                        
+                    {% endfor %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,64 @@
+<div class="car-display" data-id="{{car.id}}">
+<a href="/auto/cars/{{ car.id }}">
+    <div>
+        <div class="car-display-image">
+            <img src={{car.image}} alt="">
+
+                <button class="car-display-favorite" style="color: #881588" data-car='{{car.id}}'>
+                    <i class="fa-regular fa-heart" id="favorite-icon"></i>
+                    <i class="fa-solid fa-heart" id="favorite-icon"></i>         
+                </button>
+
+        </div>
+        <div class="car-display-info">
+            <h2>{{ car.brand.name }} {{ car.model }} {{car.year}}</h2>
+            <p style="font-weight: bold;color: #27a627; font-size: 22px">{{ car.price }} $</p>
+            <div style="display: flex; font-size: 16px; justify-content: space-between">
+                <p><i class="fa-solid fa-gauge-high"></i>
+                    {% if car.mileage == 0 %}
+                        Новый
+                    {% else %}
+                        {{car.mileage}} тыс. км
+                    {% endif %}
+                </p>
+                <p>
+                    {% if car.transmission.name == "Автомат" %}
+                        <i class="fa-solid fa-a"></i>
+
+                    {% elif car.transmission.name == "Вариатор" %}
+                        <i class="fa-solid fa-b"></i>
+
+                    {% elif car.transmission.name == "Редуктор" %}
+                        <i class="fa-solid fa-p"></i>
+                    {% else %}
+                        <i class="fa-solid fa-m"></i>
+                    {% endif %}
+                    {{car.transmission.name}}
+                </p>
+            </div>
+            <div style="display: flex; font-size: 16px; justify-content: space-between">
+                <p>
+                    {% if car.fuel.name == "Бензин" %}
+                        <i class="fa-solid fa-gas-pump"></i>
+                        {{car.fuel.name}}
+                        {% if car.engine_volume != 0 %}
+                            {{car.engine_volume}} л
+                        {% endif %}
+                    {% elif car.fuel.name == "Электрический" %}
+                        <i class="fa-solid fa-battery-full"></i>
+                        {{car.fuel.name}} {{car.engine_volume}} кВт-ч
+                    {% else %}
+                        <i class="fa-solid fa-gas-pump"></i> {{car.fuel.name}}
+                        {% if car.engine_volume != 0 %}
+                            {{car.engine_volume}} л
+                        {% endif %}
+                    {% endif %}
+                </p>
+            </div>
+            <div>
+                <p style="font-size: 16px; color: gray;">{{ car.posted_ago }}</p>
+            </div>
+        </div>
+    </div>
+</a>
+</div>

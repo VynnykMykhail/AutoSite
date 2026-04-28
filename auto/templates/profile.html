@@ -1,0 +1,241 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{user.name}} profile</title>
+    <link rel="stylesheet" href="{% static 'auto/styles.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+</head>
+<body>
+    {% include "header.html" %}
+    {% csrf_token %}
+    <div class="main" style="background-color: white;">
+        <div class="profile-info flex">
+            <div class="flex" style="width: 80%; justify-content: center; gap: 10px;">
+                <div>
+                    {% if user.image %}
+                        <img src="{{user.image}}" alt="" class="profile-image">
+                    {% else %}
+                        <img src="https://res.cloudinary.com/dfw6re67i/image/upload/v1775640730/15501_wpw6tr.png" alt="" class="profile-image">
+                    {% endif %}
+                </div>
+                <div>
+                    <h4>{{user.name}} {{user.surname}}</h4>
+                </div>
+            </div>
+        </div>
+        <div class="flex" style="padding-top: 20px;">
+            <div class="profile-selection">
+                <button class="profile-select-button selected" data-type=".account-info">Об аккаунте</button>
+                <button class="profile-select-button" data-type=".account-settings">Настройки аккаунта</button>
+                <button class="profile-select-button" data-type=".cars-info">Ваши объявления</button>
+                {% if user.isAdmin %}
+                    <a href="/auto/adminPanel/" style="width: 70%;"><button class="profile-select-button2" style="width: 100%;">Панель администратора</button></a>
+                {% endif %}
+            </div>
+            <div class="profile-content">
+                <div class="account-info info">
+                    <div style="display: flex; justify-content: center; min-height: 500px; align-items: center;">
+                        <div style="display: flex; width: 600px; gap: 10px; flex-wrap: wrap;">
+                            {% if info.totalCars %}
+                                <div class="profile-short-info"><i class="fa-solid fa-car"></i><div class="info-content">{{info.totalCars}} машин</div></div>
+                                {% if info.carsSold %}
+                                    <div class="profile-short-info"><i class="fa-solid fa-file-invoice-dollar"></i><div class="info-content">{{info.carsSold}} продаж</div></div>
+                                {% endif %}
+                                {% if info.carsSold %}
+                                    <div class="profile-short-info"><i class="fa-solid fa-dollar-sign"></i><div class="info-content">Суммарно заработали {{info.totalMoney}}$</div></div>
+                                {% endif %}
+                            {% else %}
+                                <h4>У вас нет автомобилей на продажу. <a href="/auto/sellCar">Добавить сейчас</a></h4>
+                            {% endif %}
+                            
+                        </div>
+                    </div>
+                    <div class="mt-10" style="text-align: right;">
+                        <form action="{% url 'logout' %}" method="POST">
+                            <button type="submit" class="logout">Выйти</button>
+                        </form>
+                    </div>
+                </div>
+                <div class="account-settings info hidden">
+                    {% include "user-form.html" %}
+                    <div class="mt-10">
+                        <p>Зарегистрировались {{user.getDate}}</p>
+                    </div>
+                    <div style="text-align: right;">
+                        <form action="{% url 'logout' %}" method="POST">
+                            <button type="submit" class="logout">Выйти</button>
+                        </form>
+                    </div>
+                    
+                </div>
+                <div class="cars-info info hidden">
+                    {% if userCars %}
+                        {% for car in userCars %}
+                            <div style="position: relative;">
+                                <div class="flex" style="gap: 20px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: black 1px solid;">
+                                    <div style="width: 30%;">
+                                        <a href="/auto/cars/{{ car.id }}"><img src="{{car.image}}" alt="" class="profile-car-image"></a>
+                                    </div>
+                                    <div style="width: 40%;">
+                                        <a href="/auto/cars/{{ car.id }}" class="favorite-link"><h4 style="margin-top: 0px;">{{car.brand.name}} {{car.model}} {{car.year}}</h4></a>
+                                    </div>
+                                    {% if car.status == "Sold" %}
+                                        <div style="width: 30%;">
+                                            <h4 style="margin: 0;">Продано {{car.getSellDate}}</h4>
+                                        </div>
+                                    {% endif %}
+                                    
+                                </div>
+                                {% if car.status != "Sold" %}
+                                    <a href="/auto/editCar/{{car.id}}" class="car-item-edit"><i class="fa-solid fa-pen"></i></a>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <h3>У вас нет объявлений</h3>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.editable').forEach(edit => {
+            url="/auto/profile/"
+
+            const b= edit.querySelector(".edit-button")
+            const form=edit.querySelector(".profile-input-form")
+            b.addEventListener('click', (event)=> {
+                form.classList.toggle('hidden')
+                if (form.classList.contains("hidden")){
+                    b.textContent="Изменить"
+                    if(form.classList.contains("image")){
+                        document.querySelector('.profile-image-big').src=document.querySelector('.profile-image').src
+                        document.querySelector('.imageInput').value=""
+                    }
+                    else{
+                        const input=f.querySelector(".input")
+                        input.value=""
+                    }
+                }
+                else{
+                    b.textContent="Отменить"
+                }
+                
+            })
+
+            const f=form.querySelector(".form")
+            f.addEventListener('submit', function(e) {
+                event.preventDefault();
+                const error=edit.querySelector(".error")
+                const data= new FormData(this)
+                const csrftoken = "{{ csrf_token }}";
+                this.reportValidity()
+                if(f.classList.contains("password")){
+                    pass=f.querySelector(".password")
+                    repeat=f.querySelector(".passwordRepeat")
+                    if(pass.value!=repeat.value){
+                        error.innerText="Пароль неправильно повторён"
+                        return
+                    }
+                }
+                fetch(url, {
+                    method: 'POST',
+                    body: data,
+                    headers: {
+                        'X-CSRFToken': csrftoken,
+                    }
+                })
+                .then(response => response.json().then(data=>{
+                    error.innerText=""
+                    if(!response.ok){
+                        error.innerText=data.error
+                    }
+                    else{
+                        if(f.classList.contains("image")){
+                            document.querySelector('.profile-image').src=document.querySelector('.profile-image-big').src
+                            document.querySelector('.user-image').src=document.querySelector(".profile-image-big").src
+                            document.querySelector('.deleteImage').disabled=false
+                            const input=f.querySelector(".imageInput")
+                            console.log(input)
+                            input.value=""
+                        }
+                        else{
+                            if(f.classList.contains("password"==false)){
+                                const info=edit.querySelector(".data")
+                                const input=edit.querySelector(".input")
+                                info.innerText=input.value
+                                input.value=""
+                            }
+                            else{
+                                f.querySelector(".password").value=""
+                                f.querySelector(".passwordRepeat").value=""
+                            }
+                        }
+                        form.classList.toggle('hidden')
+                        
+                        
+                    }
+                })).catch(error=>{
+                    console.log(error)
+                })
+            })
+        })
+
+        const deleteImage=document.querySelector(".deleteImage")
+        
+
+        deleteImage.addEventListener('submit', function(e) {
+                event.preventDefault();
+                const data= new FormData(this)
+                data.append("deleteImage", true)
+                const csrftoken = "{{ csrf_token }}";
+                fetch(url, {
+                    method: 'POST',
+                    body: data,
+                    headers: {
+                        'X-CSRFToken': csrftoken,
+                    }
+                })
+                .then(response => response.json().then(data=>{
+                    document.querySelector('.profile-image-big').src="https://res.cloudinary.com/dfw6re67i/image/upload/v1775640730/15501_wpw6tr.png"
+                    document.querySelector('.profile-image').src="https://res.cloudinary.com/dfw6re67i/image/upload/v1775640730/15501_wpw6tr.png"
+                })).catch(error=>{
+                    console.log(error)
+                })
+            })
+
+        document.querySelectorAll(".profile-select-button").forEach(b=>{ 
+            b.addEventListener('click', event=>{
+                if (b.classList.contains("selected")==false){
+                    document.querySelectorAll(".profile-select-button").forEach(btn=>{
+                        btn.classList.remove("selected")
+                    })
+                    b.classList.add("selected")
+                    document.querySelectorAll(".info").forEach(div=>{
+                        if(!div.classList.contains("hidden")) div.classList.add("hidden")
+                    })
+                    const target=b.getAttribute("data-type")
+                    const targetDiv=document.querySelector(target)
+                    targetDiv.classList.remove("hidden")
+                }
+            })
+        })
+        const imageInput = document.querySelector('.imageInput');
+        const preview = document.querySelector('.profile-image-big');
+        imageInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+                imageInput.parentElement.querySelector(".submit").disabled=false
+            }
+        });
+    })
+</script>
+</body>
+
+</html>

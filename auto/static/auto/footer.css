@@ -1,0 +1,33 @@
+.footer-icon{
+    display: flex;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background-color: white
+}
+
+.footer-icon img{
+    width: 30px;
+    height: 30px;
+}
+
+.footer-info{
+    width: 45%;
+}
+
+.footer-info-content{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-info a{
+    text-decoration: none;
+}
+
+.footer-info a:hover{
+    text-decoration: underline;
+}

@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'auto/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'auto/footer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+    <title></title>
+</head>
+<body>
+    {% csrf_token %}
+    {% include "header.html" %}
+    <div class="main" style="background-color: white;">
+        <div style="padding: 10px;">
+            {% include "user-form.html" %}
+        </div>
+        
+    </div>
+    
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.editable').forEach(edit => {
+            url="/auto/admin/editUser/{{targetUser.id}}/"
+
+            const b= edit.querySelector(".edit-button")
+            const form=edit.querySelector(".profile-input-form")
+            b.addEventListener('click', (event)=> {
+                form.classList.toggle('hidden')
+                if (form.classList.contains("hidden")){
+                    b.textContent="Изменить"
+                    if(form.classList.contains("image")){
+                        document.querySelector('.profile-image-big').src=document.querySelector('.profile-image').src
+                        document.querySelector('.imageInput').value=""
+                    }
+                    else{
+                        const input=f.querySelector(".input")
+                        input.value=""
+                    }
+                }
+                else{
+                    b.textContent="Отменить"
+                }
+                
+            })
+
+            const f=form.querySelector(".form")
+            f.addEventListener('submit', function(e) {
+                event.preventDefault();
+                const error=edit.querySelector(".error")
+                this.reportValidity()
+                if(f.classList.contains("password")){
+                    pass=f.querySelector(".password")
+                    repeat=f.querySelector(".passwordRepeat")
+                    if(pass.value!=repeat.value){
+                        error.innerText="Пароль неправильно повторён"
+                        return
+                    }
+                }
+                const data= new FormData(this)
+                const csrftoken = "{{ csrf_token }}";
+                fetch(url, {
+                    method: 'POST',
+                    body: data,
+                    headers: {
+                        'X-CSRFToken': csrftoken,
+                    }
+                })
+                .then(response => response.json().then(data=>{
+                    error.innerText=""
+                    if(!response.ok){
+                        error.innerText=data.error
+                    }
+                    else{
+                        if(f.classList.contains("image")){
+                            const input=f.querySelector(".imageInput")
+                            input.value=""
+                            document.querySelector('.deleteImage').disabled=false
+                        }
+                        else if(f.classList.contains("role")){
+                            const info=edit.querySelector(".data")
+                            const input=edit.querySelector(".select")
+                            info.innerText=input.querySelector(`.o${input.value}`).textContent
+                        }
+                        else{
+                            if(f.classList.contains("password"==false)){
+                                const info=edit.querySelector(".data")
+                                const input=edit.querySelector(".input")
+                                info.innerText=input.value
+                                input.value=""
+                            }
+                            else{
+                                f.querySelector(".password").value=""
+                                f.querySelector(".passwordRepeat").value=""
+                            }
+                            
+                        }
+                        form.classList.toggle('hidden')
+                    }
+                })).catch(error=>{
+                    console.log(error)
+                })
+            })
+        })
+
+        const deleteImage=document.querySelector(".deleteImage")
+        
+
+        deleteImage.addEventListener('submit', function(e) {
+                event.preventDefault();
+                const data= new FormData(this)
+                data.append("deleteImage", true)
+                const csrftoken = "{{ csrf_token }}";
+                fetch(url, {
+                    method: 'POST',
+                    body: data,
+                    headers: {
+                        'X-CSRFToken': csrftoken,
+                    }
+                })
+                .then(response => response.json().then(data=>{
+                    document.querySelector('.profile-image-big').src="https://res.cloudinary.com/dfw6re67i/image/upload/v1775640730/15501_wpw6tr.png"
+                })).catch(error=>{
+                    console.log(error)
+                })
+            })
+        document.querySelectorAll(".profile-select-button").forEach(b=>{ 
+            b.addEventListener('click', event=>{
+                if (b.classList.contains("selected")==false){
+                    document.querySelectorAll(".profile-select-button").forEach(btn=>{
+                        btn.classList.remove("selected")
+                    })
+                    b.classList.add("selected")
+                    document.querySelectorAll(".info").forEach(div=>{
+                        if(!div.classList.contains("hidden")) div.classList.add("hidden")
+                    })
+                    const target=b.getAttribute("data-type")
+                    const targetDiv=document.querySelector(target)
+                    targetDiv.classList.remove("hidden")
+                }
+            })
+        })
+        const imageInput = document.querySelector('.imageInput');
+        const preview = document.querySelector('.profile-image-big');
+        imageInput.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                preview.src = URL.createObjectURL(file);
+                imageInput.parentElement.querySelector(".submit").disabled=false
+            }
+        });
+    })
+</script>
+</body>
+</html>

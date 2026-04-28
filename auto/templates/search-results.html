@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Результаты поиска</title>
+    <link rel="stylesheet" href="{% static 'auto/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'auto/footer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+</head>
+<body>
+    {% include "header.html" %}
+    {% csrf_token %}
+    <div class="main" style="background-color: white; margin-top: 0; padding: 10px;">
+        {% include "search-form.html" %}
+        {% if cars %}
+            <div class="car-list mt-10">
+                {% for car in cars %}
+                    {% include "car-display.html" %}
+                {% endfor %}
+            </div>
+            <button class="load-more common-button mt-10">
+                    Просмотреть ещё
+            </button>
+        {% else %}
+            <h2>Авто не найдены</h2>
+        {% endif %}
+    </div>
+    <script src="{% static 'auto/favorite.js' %}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            
+                
+
+
+
+            const loadMore=document.querySelector(".load-more")
+            loadMore.addEventListener("click",event=>{
+                const Ids = Array.from(document.querySelectorAll('.car-display')).map(item => item.getAttribute("data-id")); 
+                const params = new URLSearchParams(window.location.search);
+                Ids.forEach(id => params.append('displayed_ids[]', id));
+                const csrftoken="{{csrftoken}}"
+
+                fetch(`/auto/searchResults/?${params.toString()}`,{method: 'POST',credentials: 'include', headers: {
+                        'X-CSRFToken': csrftoken,
+                    }})
+                    .then(response => response.json())
+                    .then(data => {
+                        const container = document.querySelector('.car-list');
+                        container.insertAdjacentHTML('beforeend', data.html);
+                });
+            })
+        })
+    </script>
+    <script src="{% static 'auto/favorite.js' %}"></script>
+    <script src="{% static 'auto/search-form.js' %}"></script>
+</body>
+</html>

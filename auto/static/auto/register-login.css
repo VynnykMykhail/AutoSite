@@ -1,0 +1,75 @@
+.login-info{
+    margin-top: 20px;
+    width: 40%;
+    padding: 10px;
+    background-color: white;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.login-info div{
+    margin-top: 20px;
+}
+
+.login-info input, button{
+    width: 90%;
+}
+
+.login-info input{
+    padding: 10px;
+    font-size: 18px;
+}
+
+.login-info .submit{
+    border:none;
+    border-radius: 5px;
+    color: white;
+    background-color: #6fa123;
+    padding: 10px;
+    font-size: 18px;
+}
+
+.login-info a{
+    text-decoration-line: none;
+}
+
+.field-info-button{
+    position: absolute;
+    right: 20px;
+    top: 20%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: gray;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    border: 1px gray solid;
+    padding: 5px;
+    font-size: 14px;
+}
+
+.field-info{
+    width: 300px;
+    padding: 10px;
+    border-radius: 10px;
+    background-color: rgb(245, 245, 245);
+    border: 1px gray solid;
+    position: absolute;
+    left: 100%;
+}
+
+.google-div{
+    display: flex;
+    align-items: center; 
+    padding: 5px; 
+    border: 1px gray solid; 
+    border-radius: 10px; 
+    gap: 10px;
+}
+
+.social-icon{
+    width: 30px; 
+    height: 30px; 
+    border-radius: 50%;
+}

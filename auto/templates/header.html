@@ -1,0 +1,59 @@
+
+<header>
+    <div class="header-container">
+        <a href="/">
+            <button class="icon-button">
+                <i class="fa-solid fa-house"></i>
+            </button>
+        </a>
+        <div class="flex">
+            <a href="/auto/searchResults/?type=2"><button class="header-button">Использованные авто</button></a>
+            <a href="/auto/searchResults/?type=3"><button class="header-button">Новые авто</button></a>
+            <button class="header-button">Всё для авто</button>
+            <button class="header-button">GARAGE AUTO.RIA</button>
+            <button class="header-button">Поддержка 24/7</button>
+        </div>
+
+        <div class="icon-buttons">
+            <button class="icon-button"><i class="fa-solid fa-magnifying-glass"></i></button>
+            <a href="/auto/favorites" style="text-decoration: none;"><button class="icon-button"><i class="fa-regular fa-heart"></i></button></a>
+            {% if user.is_authenticated %}
+                <a href="/auto/profile">
+                <button class="icon-button user-button not-authorized">
+                    {% if user.image %}
+                        <img src="{{user.image}}" alt="" class="user-image">
+                    {% else %}
+                        <i class="fa-regular fa-user"></i>
+                    {% endif %}
+                </button>
+                </a>
+            {% else %}
+                <a href="/auto/login">
+                <button class="icon-button user-button not-authorized">
+                    <i class="fa-regular fa-user"></i>
+                </button>
+                </a>
+            {% endif %}
+            
+            {% if user.is_authenticated %}
+                <a href="/auto/sellCar">
+                    <button class="sell-button">
+                        Продать авто
+                    </button>
+                </a>
+            {% else %}
+                <a href="/auto/login">
+                    <button class="sell-button">
+                        Продать авто
+                    </button>
+                </a>
+            {% endif %}
+        </div>
+
+    </div>
+
+</header>
+
+<script>
+    
+</script>

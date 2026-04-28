@@ -1,0 +1,190 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>home</title>
+    <link rel="stylesheet" href="{% static 'auto/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'auto/footer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossOrigin="anonymous" referrerPolicy="no-referrer" />
+</head>
+<body>
+    {% include "header.html" %}
+
+
+    <div class="main">
+        {% include "search-form.html" %}
+    </div>
+
+
+    <div class="container">
+        <div class="main">
+            <div style="margin-top: 15px">
+                <h2>Продолжить поиск</h2>
+                <div class="display-j-a">
+                    <div class="display-j-a continue-search">
+                        <a class="display-j-a" href="/auto/searchResults/?brand={{brands.0.id}}">
+                            <img src="{{ brands.0.icon }}" alt="">
+                            <p style="font-weight: bold">{{ brands.0.name }}</p>
+                        </a>
+                    </div>
+                    <div class="display-j-a continue-search">
+                        <a  class="display-j-a" href="/auto/searchResults/?brand={{brands.5.id}}">
+                            <img src="{{ brands.5.icon }}" alt="">
+                            <p style="font-weight: bold">{{ brands.5.name }}</p>
+                        </a>
+                        
+                    </div>
+                    <div class="display-j-a continue-search">
+                        <a  class="display-j-a" href="/auto/searchResults/?brand={{brands.8.id}}">
+                            <img src="{{ brands.8.icon }}" alt="">
+                            <p style="font-weight: bold">{{ brands.8.name }}</p>
+                        </a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 40px">
+                <h2>Рекомендовано</h2>
+                <div class="car-list">
+                    {% for car in cars %}
+                        {% include "car-display.html" %}
+                    {% endfor %}
+                </div>
+                <button class="load-more common-button mt-10">
+                    Просмотреть ещё
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" style="margin-top: 0px;">
+        <div class="main">
+            <h2>Марки авто</h2>
+            <div style="display: flex; flex-wrap: wrap; gap: 18px;">
+                {% for brand in recommended_brands %}
+                    <a class="car-brand-link" href="/auto/searchResults/?brand={{brand.id}}">
+                        <div class="car-brand">
+                            <img src="{{brand.icon}}" alt="">
+                            <p>{{brand.name}}</p>
+                        </div>
+                    </a>
+                {% endfor %}
+                <a class="car-brand-link" href="/auto/brands">
+                    <div class="car-brand">
+                        <div style="display: flex; width: 50px; height: 50px; border: 1px black solid; border-radius: 50%; align-items: center; justify-content: center; color: black;">
+                            <i class="fa-solid fa-arrow-right" ></i>
+                        </div>
+                        <p>Просмотреть все</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <div class="main">
+            <div class="flex-between-align">
+                <div><a href="/"><h1>Служба поддержки</h1></a></div>
+                
+                <div class="flex-between-align" style="justify-content: flex-start; gap: 14px;">
+                    <div>
+                        <a href="/" class="footer-icon"><i class="fa-solid fa-envelope" style="color: black;"></i></a>
+                        
+                    </div>
+                    <div>
+                        <a href="/" class="footer-icon"><i class="fa-solid fa-phone" style="color: black;"></i></a>
+                        
+                    </div>
+                    <div>
+                        <a href="/" class="footer-icon"><img src="https://res.cloudinary.com/dfw6re67i/image/upload/v1775464757/Telegram_Messenger_zegrrj.png" alt=""></a>
+                        
+                    </div>
+                    <div >
+                        <a href="/" class="footer-icon"><img src="https://res.cloudinary.com/dfw6re67i/image/upload/v1775464757/3938039_r9rito.png" alt=""></a>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+            <div style="display: flex; gap: 20px; justify-content: space-between; flex-wrap: wrap;">
+                <div class="footer-info">
+                    <a href="/"><h3>Использованные авто</h3></a>
+                    <div class="footer-info-content">
+                        <a href="/">Автодилеры</a>
+                        <a href="/">Авто из Европы</a>
+                        <a href="/">Пригнанные авто</a>
+                    </div>
+                </div>
+                <div class="footer-info"><h3>Услуги для авто</h3>
+                    <div class="footer-info-content"><a href="/">СТО</a></div>
+                </div>
+                <div class="footer-info">
+                    <a href="/"><h3>Новые авто</h3></a>
+                    <div class="footer-info-content">
+                        <a href="/">Автосалоны</a>
+                        <a href="/">Мотосалоны</a>
+                        <a href="/">Спецтехника</a>
+                        <a href="/">Электромобили</a>
+                        <a href="/">Автоцентр</a>
+                    </div>
+                </div>
+                <div class="footer-info">
+                    <a href="/"><h3>Новости</h3></a>
+                    <div class="footer-info-content">
+                        <a href="/">Тест-драйвы</a>
+                        <a href="/">Электромобили</a>
+                        <a href="/">Розтаможка</a>
+                        <a href="/">Онлайн-журнал</a>
+                    </div>
+                </div>
+                <div class="footer-info">
+                    <a href="/"><h3>Сельхозтехника</h3></a>
+                    <div class="footer-info-content">
+                        <a href="/">Аренда</a>
+                        <a href="/">Услуги</a>
+                    </div>
+                </div>
+                <div class="footer-info">
+                    <a href="/"><h3>Сервисы</h3></a>
+                    <div class="footer-info-content">
+                        <a href="/">Калькулятор розтаможки</a>
+                        <a href="/">Сравнение авто</a>
+                        <a href="/">Цены на топливо</a>
+                        <a href="/">Автотермины</a>
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+    </div>
+<script>
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+
+        const loadMore=document.querySelector(".load-more")
+        loadMore.addEventListener("click",event=>{
+            const Ids = Array.from(document.querySelectorAll('.car-display')).map(item => item.getAttribute("data-id")); 
+            const params = new URLSearchParams();
+            Ids.forEach(id => params.append('displayed_ids[]', id));
+
+            fetch(`/?${params.toString()}`,{method: 'POST',credentials: 'include'})
+                .then(response => response.json())
+                .then(data => {
+                    const container = document.querySelector('.car-list');
+                    container.insertAdjacentHTML('beforeend', data.html);
+            });
+        })
+
+        
+    });
+</script>
+<script src="{% static 'auto/favorite.js' %}"></script>
+<script src="{% static 'auto/search-form.js' %}"></script>
+</body>
+
+
+</html>

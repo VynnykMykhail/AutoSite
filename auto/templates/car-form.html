@@ -1,0 +1,578 @@
+{% csrf_token %}
+<form class="form" data-value="{{car.id}}">
+    <div class="selectable filter">
+        <p>Марка авто*</p>
+        <div class="selected"><p class="info">{{car.brand.name}}</p><input name="brand" type="text" class="hidden-input required" style="opacity: 0; position: absolute; pointer-events: none;" value="{{car.brand.id}}"></div>
+        <div class="form-selection hidden">
+            <input type="text" class="input">
+            {% for brand in brands %}
+                <div class="option" data-value="{{brand.id}}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                    {{brand.name}}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="input-error"></div>
+            
+    </div>
+    <div class="mt-10">
+        <p>Модель авто*</p>
+        <div><input class="required input" type="text" name="model" required value="{{car.model}}"></div>
+        
+        <div class="input-error"></div>
+    </div>
+    <div class="mt-10">
+        <p>Год выпуска*</p>
+        <div><input class="required input" type="number" name="year" min="1920" max="2026" required value="{{car.year}}"></div>
+        
+        <div class="input-error"></div>
+    </div>
+    <div class="mt-10">
+        <p>Цена $ *</p>
+        <div><input class="required input" type="number" name="price" min="50" max="1000000" required value="{{car.price}}"></div>
+        
+        <div class="input-error"></div>
+    </div>
+    <div class="mt-10">
+        <p>Поколение</p>
+        <div><input  class='input' type="text" name="generation"  value="{{car.generation}}"></div>
+        
+    </div>
+    <div class="mt-10">
+        <p>Модификация</p>
+        <div><input  class='input' type="text" name="modification"  value="{{car.modification}}"></div>
+        
+    </div>
+    <div class="mt-10">
+        <p>Комплектация</p>
+        <div><input  class='input' type="text" name="equipment"  value="{{car.equipment}}"></div>
+        
+    </div>
+    <div class="mt-10">
+        <p>Пробег тыс. км*</p>
+        <label><input type="checkbox" class="mileage-new">Новый</label>
+        <div>
+            <input class="mileage required input" type="number" name="mileage" min="1" max="2000" required value="{{car.mileage}}">
+        </div>
+        <div class="input-error"></div>
+    </div>
+    <div class="selectable filter mt-10">
+        <p>Регион*</p>
+        <div class="selected"><p class="info">{{car.region}}</p><input name="region" type="text" class="hidden-input required region" style="opacity: 0; position: absolute; pointer-events: none;" value="{{car.region}}"></div>
+        <div class="form-selection hidden">
+            <input type="text" class="input">
+            {% for region in regions %}
+                <div class="option" data-value="{{region.name}}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                    {{region.name}}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="input-error"></div>
+            
+    </div>
+    <div class="selectable filter mt-10">
+        <p>Населённый пункт*</p>
+        <div class="selected disabled" id="area"><p class="info">{{car.area}}</p><input name="area" type="text" class="hidden-input required" style="opacity: 0; position: absolute; pointer-events: none;" value="{{car.area}}"></div>
+        <div class="form-selection hidden">
+            <input type="text" class="input">
+            {% for area in areas %}
+                <div class="option" data-value="{{area.name}}" data-region="{{area.region.name}}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                    {{area.name}}
+                </div>
+            {% endfor %}
+        </div>
+        <div class="input-error"></div>  
+    </div>
+    <div class="mt-10">
+        <p>Почтовый индекс*</p>
+        <div><input  class="required input" type="number" name="postIndex" min="10000" max="99999" value="{{car.postIndex}}"></div>
+        <div class="input-error"></div>
+        
+    </div>
+    <div class="mt-10">
+        <div class="category">
+            <h4 class="category-trigger">Двигатель</h4>
+            <div class="category-content hidden">
+                <div class="selectable mt-10">
+                    <p>Тип*</p>
+                    <div  class="selected fuel"><p class="info">{{car.fuel.name}}</p><input name="fuel-type" type="text" class="hidden-input required" style="opacity: 0; position: absolute; pointer-events: none;" value="{{car.fuel.id}}"></div>
+                    <div class="form-selection hidden">
+                        {% for fuel in fuels %}
+                            <div class="option" data-value="{{fuel.id}}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                {{fuel.name}}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="input-error"></div>
+                </div>
+                <div class="mt-10">
+                    <p class="engine-volume-info">Объём двигателя*</p>
+                    <div>
+                        <input type="number" class="engine-volume required input" name="engine-volume" min="0.4" max="200" step="0.1" required value="{{car.engine_volume}}">
+                    </div>
+                    <div class="input-error"></div>  
+                </div>
+                <div class="mt-10">
+                    <p>Расход на 100км</p>
+                    <input type="number" class="input" name="consumption" min="1" max="200" value="{{car.consumption}}">
+                </div>
+            </div>
+        </div>
+        <div class="category">
+            <h4 class="category-trigger">Трансмиссия</h4>
+            <div class="category-content hidden">
+                <div class="selectable mt-10">
+                    <p>Тип*</p>
+                    <div class="selected"><p class="info">{{car.transmission.name}}</p><input name="transmission" type="text" class="hidden-input required" style="opacity: 0; position: absolute; pointer-events: none;" value="{{car.transmission.id}}"></div>
+                    <div class="form-selection hidden">
+                        {% for gear in gears %}
+                            <div class="option" data-value="{{gear.id}}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                {{gear.name}}
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="input-error"></div>
+                </div>
+                <div class="selectable mt-10">
+                    <p>Привод</p>
+                    <div class="selected"><p class="info">{{car.drive}}</p><input name="drive" type="text" class="hidden-input" style="opacity: 0; position: absolute; pointer-events: none;" value="{{car.drive}}"></div>
+                    <div class="form-selection hidden">
+                        {% for drive in drives %}
+                            <div class="option" data-value="{{drive}}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                {{drive}}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="category">
+            <h4 class="category-trigger">Изображения</h4>
+            <div class="category-content hidden">
+                <div id="images">
+                    <p>Основное изображение*</p>
+                    <div class="image-input mt-10">
+                        <input type="file" accept="image/*" class="imageInput" name="mainImage" {% if car is None %} required {% endif %}>
+                        
+                        <img class="preview" src="{{car.image}}" style="display:none; max-width: 450px; max-height: 300px; object-fit: cover; margin-top: 10px;">
+                    </div>
+                    {% if images %}
+                        {% for image in images %}
+                            <div class="image-input extra mt-10" data-value="{{image.id}}">
+                                <div style="display: flex; width: 40%; gap: 20px;">
+                                    <input type="file" accept="image/*" class="imageInput" name="extraImages[]">
+                                    <button type="button" class="image-delete">Убрать</button>
+                                </div>
+                                
+                                <img class="preview" src="{{image.image}}" style="max-width: 450px; max-height: 300px; object-fit: cover; margin-top: 10px;">
+                                
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                </div>
+                
+                <button type="button" class="image-button">Добавить ещё</button>
+            </div>
+        </div>
+        <div class="category">
+            <h4 class="category-trigger">Дополнительно</h4>
+            <div class="category-content hidden">
+                <div class="selectable filter multi mt-10">
+                    <p>Безопасность</p>
+                    <div class="selected"><p class="info">{{car.security}}</p><input name="security" type="text" class="hidden-input" style="opacity: 0; position: absolute; pointer-events: none;" value="{{car.security}}"></div>
+                    <div class="form-selection hidden">
+                        <input type="text" class="input">
+                        {% for item in security %}
+                            <div class="option" data-value="{{item.name}}">
+                                <span class="icon"><i class="fa-solid fa-check"></i></span>
+                                {{item.name}}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="selectable filter multi mt-10">
+                    <p>Комфорт</p>
+                    <div class="selected"><p class="info">{{car.comfort}}</p><input name="comfort" type="text" class="hidden-input" style="opacity: 0; position: absolute; pointer-events: none;" value="{{car.comfort}}"></div>
+                    <div class="form-selection hidden">
+                        <input type="text" class="input">
+                        {% for item in comfort %}
+                            <div class="option" data-value="{{item.name}}">
+                                <span class="icon"><i class="fa-solid fa-check"></i></span>
+                                {{item.name}}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="selectable filter multi mt-10">
+                    <p>Состояние</p>
+                    <div class="selected"><p class="info">{{car.condition}}</p><input name="condition" type="text" class="hidden-input" style="opacity: 0; position: absolute; pointer-events: none;" value="{{car.condition}}"></div>
+                    <div class="form-selection hidden">
+                        <input type="text" class="input">
+                        {% for item in condition %}
+                            <div class="option" data-value="{{item.name}}">
+                                <span class="icon"><i class="fa-solid fa-check"></i></span>
+                                {{item.name}}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="selectable filter multi mt-10">
+                    <p>Техническое состояние</p>
+                    <div class="selected"><p class="info">{{car.technicalCondition}}</p><input name="technical" type="text" class="hidden-input" style="opacity: 0; position: absolute; pointer-events: none;" value="{{car.technicalCondition}}"></div>
+                    <div class="form-selection hidden">
+                        <input type="text" class="input">
+                        {% for item in technical %}
+                            <div class="option" data-value="{{item.name}}">
+                                <span class="icon"><i class="fa-solid fa-check"></i></span>
+                                {{item.name}}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="mt-10">
+                    <p>Цвет</p>
+                    <div><input  class='input' type="text" name="color"  value="{{car.color}}"></div>
+                    
+                </div>
+                <div class="mt-10">
+                    <p>Цвет салона</p>
+                    <div><input  class='input' type="text" name="interiorColor"  value="{{car.interiorColor}}"></div>
+                    
+                </div>
+                <div class="selectable mt-10">
+                    <p>Запасное колесо</p>
+                    <div class="selected"><p class="info">{{car.extraWheel}}</p><input name="extraWheel" type="text" class="hidden-input" style="opacity: 0; position: absolute; pointer-events: none;" value="{{car.extraWheel}}"></div>
+                    <div class="form-selection hidden">
+                        {% for option in wheel %}
+                            <div class="option" data-value="{{option}}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                {{option}}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="selectable mt-10">
+                    <p>Усилитель руля</p>
+                    <div class="selected"><p class="info">{{car.powerSteering}}</p><input name="powerSteering" type="text" class="hidden-input" style="opacity: 0; position: absolute; pointer-events: none;" value="{{car.powerSteering}}"></div>
+                    <div class="form-selection hidden">
+                        {% for option in steering %}
+                            <div class="option" data-value="{{option}}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                {{option}}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="selectable mt-10">
+                    <p>Тип фар</p>
+                    <div class="selected"><p class="info">{{car.lights}}</p><input name="lights" type="text" class="hidden-input" style="opacity: 0; position: absolute; pointer-events: none;" value="{{car.lights}}"></div>
+                    <div class="form-selection hidden">
+                        {% for option in lights %}
+                            <div class="option" data-value="{{option}}"><span class="icon"><i class="fa-solid fa-check"></i></span>
+                                {{option}}
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="mt-10">
+        <p>Описание</p>
+        <div><textarea class="input description-input" type="text" minlength="20" maxlength="500" name="description"  value="{{car.description}}">{{car.description}}</textarea></div>
+    
+    </div>
+    <div style="text-align: right;">
+        <button class="mt-10 submit">Подтвердить</button>
+    </div>
+    
+    <div class="error"></div>
+</form>
+<script>
+    let deleteImages=[]
+    document.addEventListener('DOMContentLoaded', () => {
+
+        if("{{car}}"){
+            document.querySelectorAll(".selectable").forEach(s=>{
+                const info=s.querySelector(".info")
+                const input=s.querySelector('.hidden-input')
+                if (s.classList.contains("multi")){
+                    const array=info.textContent.split(',')
+                    s.querySelectorAll(".option").forEach(o=>{
+                        if(array.includes(o.getAttribute("data-value"))){
+                            o.classList.add("active")
+                        }
+                    })
+                }
+                else{
+                    s.querySelectorAll(".option").forEach(o=>{
+                        if(o.getAttribute("data-value")==input.value){
+                            o.classList.add("active")
+                        }
+                    })
+                }
+            })
+            if("{{images}}"){
+                document.querySelectorAll(".image-input.extra").forEach(i=>{
+                    b=i.querySelector(".image-delete")
+                    b.addEventListener("click", event=>{
+                        deleteImages.push(i.getAttribute("data-value"))
+                        i.remove()
+                    })
+                    
+                })
+                
+            }
+            document.querySelectorAll(".preview").forEach(p=>{
+                p.style.display="block"
+            })
+            if("{{car.mileage}}"==0){
+                const mileage=document.querySelector(".mileage-new")
+                mileage.checked=true
+                const input=document.querySelector(".mileage")
+                input.type = 'text';  
+                input.value="Новый"
+                input.style.pointerEvents="none"
+            }
+        }
+
+
+
+        document.querySelectorAll(".selectable").forEach(s=>{
+            
+            const selected=s.querySelector(".selected")
+            const info=s.querySelector(".info")
+            const hinput=s.querySelector(".hidden-input")
+            selected.addEventListener('click', event=>{
+                selection=s.querySelector(".form-selection")
+                
+                if(selection.classList.contains("hidden")){
+                    document.querySelectorAll(".form-selection").forEach(active=>{
+                        if(!active.classList.contains("hidden")){
+                            active.classList.add('hidden')
+                        }
+                    })
+                    selection.classList.remove("hidden")
+                }
+                else{
+                    selection.classList.add("hidden")
+                }
+                
+            })
+            if(s.classList.contains("filter")){
+                const input=s.querySelector('.input')
+                input.addEventListener("input",function(){
+                    options.forEach(o=>{  
+                        if(o.textContent.toLowerCase().includes(this.value.toLowerCase())){
+                            o.style.display=''
+                        }
+                        else{
+                            o.style.display='none'
+                        }
+                    })
+                })
+            }
+            const options=s.querySelectorAll(".option")
+            options.forEach(o=>{
+                o.addEventListener("click",event=>{
+                    if(s.classList.contains("multi")){
+                        o.classList.toggle('active')
+                        hinput.value=""
+                        info.textContent=""
+                        let array=[]
+                        s.querySelectorAll(".active").forEach(a=>{
+                            array.push(a.getAttribute("data-value"))
+                            
+                        })
+                        info.textContent=array.join(',')
+                        hinput.value=array.join(',')
+                    }
+                    else{
+                        if(o.classList.contains("active")){
+                            o.classList.remove("active")
+                            hinput.value=""
+                            info.textContent=""
+                        }
+                        else{
+                            options.forEach(op=>{
+                                op.classList.remove('active')
+                            })
+                            hinput.value=""
+                            info.textContent=""
+                            o.classList.add('active')
+                            hinput.value=o.getAttribute("data-value")
+                            info.textContent=o.textContent
+
+                            if(hinput.classList.contains("region")){
+                                const areaSelect=document.getElementById("area")
+                                areaSelect.querySelector(".info").textContent=""
+                                areaSelect.querySelector(".hidden-input").value=""
+                                areaSelect.classList.remove('disabled')
+                                areaSelect.parentElement.querySelectorAll(".option").forEach(area=>{
+                                    if(area.getAttribute('data-region')==hinput.value){
+                                        area.classList.remove('hidden')
+                                    }
+                                    else{
+                                        area.classList.add("hidden")
+                                    }
+                                })
+                            }
+
+                            if(selected.classList.contains("fuel")){
+                                const volumeInfo=document.querySelector(".engine-volume-info")
+                                const volumeInput=document.querySelector(".engine-volume")
+                                if(info.textContent=="Электрический"){
+                                    volumeInput.disabled=false
+                                    volumeInput.min=10
+                                    volumeInput.max=200
+                                    volumeInfo.textContent="Ёмкость батарей"
+                                }
+                                else{
+                                    volumeInput.disabled=false
+                                    volumeInput.min=0.3
+                                    volumeInput.max=10
+                                    volumeInfo.textContent="Объём двигателя"
+                                }
+                            }
+                        }
+                       
+                    }
+                })
+            })
+            
+        }) 
+        const mileage=document.querySelector(".mileage-new")
+        mileage.addEventListener('change', function() {
+            const input=document.querySelector(".mileage")
+            if (this.checked){
+                input.type = 'text';  
+                input.value="Новый"
+                input.style.pointerEvents="none"
+            }
+            else{
+                input.type='number'
+                input.style.pointerEvents="auto"
+            }
+        })
+        document.querySelectorAll(".category").forEach(c=>{
+            const trigger=c.querySelector(".category-trigger")
+            trigger.addEventListener("click", event=>{
+                content=c.querySelector(".category-content")
+                content.classList.toggle("hidden")
+            })
+        })
+
+        document.querySelectorAll(".image-input").forEach(i=>{
+            const imageInput = i.querySelector('.imageInput');
+            const preview = i.querySelector('.preview');
+            imageInput.addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    preview.src = URL.createObjectURL(file);
+                    preview.style.display = 'block';
+                }
+            });
+        })
+
+        const extraImage=document.querySelector(".image-button")
+        extraImage.addEventListener("click", event=>{
+            const div = document.createElement('div');
+            const inputs=document.querySelectorAll(".extra-image")
+            div.className = `image-input extra-image mt-10`;
+            div.innerHTML = `
+                <input type="file" accept="image/*" class="imageInput" name="extraImages[]">
+                <img class="preview" src="#" style="display:none; max-width: 450px; max-height: 300px; object-fit: cover; margin-top: 10px;">
+                <button type="button" class="image-remove">Убрать</button>
+            `;
+            document.getElementById('images').appendChild(div);
+            addPreviewEvents()
+            addRemoveEvents()
+            if (inputs.length==14){
+                extraImage.disabled=true
+            }
+
+        })
+        function addPreviewEvents(){
+            document.querySelectorAll(".image-input").forEach(i=>{
+            const imageInput = i.querySelector('.imageInput');
+            const preview = i.querySelector('.preview');
+            imageInput.addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    preview.src = URL.createObjectURL(file);
+                    preview.style.display = 'block';
+                }
+            });
+        })
+        }
+        function addRemoveEvents(){
+            document.querySelectorAll(".image-remove").forEach(b=>{
+                b.addEventListener("click", function(){
+                    this.parentElement.remove()
+                    const inputs=document.querySelectorAll(".extra-image")
+                    if (inputs.length<15){
+                        extraImage.disabled=false
+                    }
+                })
+            })
+        }
+        const f=document.querySelector('.form')
+        const submit=f.querySelector(".submit")
+        function ValidateForm(){
+            let validated=true
+            f.querySelectorAll(".input-error").forEach(e=>{
+                e.innerText=""
+            })
+            f.querySelectorAll(".required").forEach(input=>{
+                if(input.value==""){
+                    input.parentElement.parentElement.querySelector(".input-error").innerText="Заполните это поле"
+                    input.parentElement.parentElement.parentElement.classList.remove("hidden")
+                    validated=false
+                }
+            })
+            return validated
+        }
+        
+        submit.addEventListener('click', function(e) {
+            let method="POST"
+            if("{{car}}"){
+                method="PUT"
+            }
+            event.preventDefault();
+            const error=f.querySelector(".error")
+            error.innerText=""
+            if (!ValidateForm()) {
+                error.innerText="Не все поля заполнены"
+            }
+            else{
+                if(f.reportValidity()){
+                    const data= new FormData(f)
+                    if("{{car}}"){
+                        data.append('id', f.getAttribute("data-value"));
+                        if("{{images}}"){
+                            deleteImages.forEach(id => data.append('deleteImages[]', id));
+                        }
+                    }
+                    const csrftoken = "{{ csrf_token }}";
+                    fetch('/auto/addCar/', {
+                        method: method,
+                        body: data,
+                        headers: {
+                            'X-CSRFToken': csrftoken,
+                        }
+                    })
+                    .then(response => response.json().then(data=>{
+                        error.innerText=""
+                        if(!response.ok){
+                            error.innerText=data.error
+                        }
+                        else{
+                            window.location.href = "/auto/profile";
+                        }
+                    }))
+                }
+            }
+            
+        })
+
+
+     })
+
+</script>
